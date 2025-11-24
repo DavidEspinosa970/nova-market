@@ -1,0 +1,242 @@
+/* Estilos para las nuevas funcionalidades */
+
+/* Notificaciones */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    padding: 16px;
+    z-index: 1000;
+    transform: translateX(400px);
+    transition: transform 0.3s ease;
+    max-width: 350px;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification-success {
+    border-left: 4px solid #28a745;
+}
+
+.notification-error {
+    border-left: 4px solid #dc3545;
+}
+
+.notification-info {
+    border-left: 4px solid #17a2b8;
+}
+
+.notification-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.notification-content i {
+    font-size: 1.2em;
+}
+
+.notification-success .notification-content i {
+    color: #28a745;
+}
+
+.notification-error .notification-content i {
+    color: #dc3545;
+}
+
+.notification-info .notification-content i {
+    color: #17a2b8;
+}
+
+/* Modal de confirmación */
+.confirmation-modal {
+    max-width: 500px;
+    text-align: center;
+}
+
+.confirmation-header {
+    margin-bottom: 24px;
+}
+
+.confirmation-header i {
+    font-size: 48px;
+    color: #28a745;
+    margin-bottom: 16px;
+}
+
+.confirmation-body {
+    margin-bottom: 24px;
+}
+
+.order-details {
+    background: #f8f9fa;
+    padding: 16px;
+    border-radius: 8px;
+    margin: 16px 0;
+}
+
+.order-detail {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.tracking-info {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #dee2e6;
+}
+
+.tracking-number {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #007bff;
+    margin: 8px 0;
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+/* Seguimiento de pedidos */
+.tracking-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.tracking-form input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.tracking-result {
+    margin-top: 16px;
+}
+
+.tracking-error, .tracking-success {
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.tracking-error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.tracking-success {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+.status-timeline {
+    margin: 20px 0;
+}
+
+.status-step {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.status-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 28px;
+    bottom: -20px;
+    width: 2px;
+    background: #dee2e6;
+}
+
+.status-step.active:not(:last-child)::after {
+    background: #007bff;
+}
+
+.status-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #dee2e6;
+    margin-right: 16px;
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+}
+
+.status-step.active .status-dot {
+    background: #007bff;
+}
+
+.status-info {
+    flex: 1;
+    text-align: left;
+}
+
+/* Botones de mensaje y seguimiento */
+.tracking-actions, .confirmation-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.tracking-actions .btn, .confirmation-actions .btn {
+    flex: 1;
+}
+
+/* Productos en vista de lista */
+.products-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.products-list .product-card {
+    display: flex;
+    flex-direction: row;
+    padding: 16px;
+}
+
+.products-list .product-image {
+    width: 120px;
+    margin-right: 16px;
+}
+
+.products-list .product-info {
+    flex: 1;
+}
+
+.products-list .product-actions {
+    align-self: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .tracking-form {
+        flex-direction: column;
+    }
+    
+    .tracking-actions, .confirmation-actions {
+        flex-direction: column;
+    }
+    
+    .products-list .product-card {
+        flex-direction: column;
+    }
+    
+    .products-list .product-image {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 16px;
+    }
+}

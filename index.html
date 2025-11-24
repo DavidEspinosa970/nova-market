@@ -1,0 +1,3050 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Market - Tecnología, Ropa y Hogar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3a86ff;
+            --secondary: #8338ec;
+            --success: #06d6a0;
+            --danger: #ef476f;
+            --warning: #ffd166;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-brand h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-bar {
+            display: flex;
+            background: white;
+            border-radius: 50px;
+            overflow: hidden;
+            padding: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .search-bar input {
+            border: none;
+            padding: 8px 15px;
+            outline: none;
+            width: 250px;
+        }
+
+        .search-btn {
+            background: var(--primary);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 50px;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1607082350899-7e105aa886ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2a75ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #05c290;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc3545;
+        }
+
+        /* Quick Stats */
+        .quick-stats {
+            padding: 40px 0;
+            background: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-item i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .stat-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .stat-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 40px 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .section-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--danger);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            z-index: 1;
+        }
+
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255,255,255,0.8);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .wishlist-btn:hover, .wishlist-btn.active {
+            background: var(--danger);
+            color: white;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .product-category {
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+        }
+
+        .product-rating i {
+            color: var(--warning);
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .old-price {
+            font-size: 0.9rem;
+            color: var(--gray);
+            text-decoration: line-through;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .product-actions .btn {
+            flex: 1;
+            justify-content: center;
+        }
+
+        /* Admin Controls */
+        .admin-controls {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            gap: 5px;
+            z-index: 2;
+        }
+
+        .admin-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+        }
+
+        .edit-btn {
+            background: var(--warning);
+            color: white;
+        }
+
+        .delete-btn {
+            background: var(--danger);
+            color: white;
+        }
+
+        .admin-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Special Offers */
+        .special-offers {
+            padding: 40px 0;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .offer-banner {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .offer-banner:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .offer-content {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .offer-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .offer-content p {
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .offer-tag {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 10px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            align-self: flex-start;
+        }
+
+        .offer-banner img {
+            width: 40%;
+            object-fit: cover;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3, .footer-section h4 {
+            margin-bottom: 15px;
+        }
+
+        .footer-section a {
+            display: block;
+            color: #aaa;
+            margin-bottom: 8px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-section p {
+            margin-bottom: 10px;
+            color: #aaa;
+        }
+
+        .footer-section i {
+            margin-right: 8px;
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Modales */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-content h2 {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 0;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: var(--dark);
+        }
+
+        /* Auth Modal */
+        .auth-modal {
+            max-width: 400px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1px solid #eee;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 15px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .auth-tab.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .auth-form {
+            padding: 20px;
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .auth-form h3 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            transition: border 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            max-width: 600px;
+        }
+
+        #cartItems {
+            padding: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-info h4 {
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .cart-item-category {
+            color: var(--gray);
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .cart-item-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: space-between;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            padding: 5px;
+        }
+
+        .quantity-controls button {
+            background: none;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-controls button:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .remove-btn:hover {
+            color: #d32f2f;
+        }
+
+        .cart-summary {
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .cart-total.final {
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+
+        .cart-actions {
+            padding: 0 20px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Checkout Modal */
+        .checkout-modal {
+            max-width: 700px;
+        }
+
+        .checkout-form {
+            padding: 20px;
+        }
+
+        .checkout-form h3 {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .payment-options {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .payment-option {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .payment-option:hover {
+            border-color: var(--primary);
+        }
+
+        .payment-option input {
+            margin: 0;
+        }
+
+        .order-summary {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .order-summary h4 {
+            margin-bottom: 10px;
+        }
+
+        .checkout-items {
+            margin-bottom: 15px;
+        }
+
+        .checkout-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .checkout-totals {
+            border-top: 1px solid #ddd;
+            padding-top: 10px;
+        }
+
+        .checkout-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .checkout-total.final {
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-top: 1px solid #ddd;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+
+        /* Product Modal */
+        .product-modal {
+            max-width: 800px;
+        }
+
+        .product-detail {
+            display: flex;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .product-detail-image {
+            flex: 1;
+        }
+
+        .product-detail-image img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .product-detail-info {
+            flex: 1;
+        }
+
+        .product-detail-info h2 {
+            margin-bottom: 10px;
+            padding: 0;
+            border: none;
+        }
+
+        .product-description {
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .quantity-selector button {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-selector button:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .quantity-selector span {
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        /* Tracking Modal */
+        .tracking-form {
+            display: flex;
+            gap: 10px;
+            padding: 20px;
+        }
+
+        .tracking-form input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        #trackingResult {
+            padding: 0 20px 20px;
+        }
+
+        .tracking-success, .tracking-error {
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .tracking-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .tracking-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status-timeline {
+            margin: 20px 0;
+        }
+
+        .status-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .status-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 28px;
+            bottom: -20px;
+            width: 2px;
+            background: #dee2e6;
+        }
+
+        .status-step.active:not(:last-child)::after {
+            background: var(--primary);
+        }
+
+        .status-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #dee2e6;
+            margin-right: 16px;
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0;
+        }
+
+        .status-step.active .status-dot {
+            background: var(--primary);
+        }
+
+        .status-info {
+            flex: 1;
+            text-align: left;
+        }
+
+        /* Confirmation Modal */
+        .confirmation-modal {
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .confirmation-header {
+            padding: 30px 20px 20px;
+        }
+
+        .confirmation-header i {
+            font-size: 48px;
+            color: var(--success);
+            margin-bottom: 15px;
+        }
+
+        .confirmation-body {
+            padding: 0 20px;
+        }
+
+        .order-details {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .order-detail {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .tracking-info {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .tracking-number {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            letter-spacing: 1px;
+        }
+
+        .confirmation-actions {
+            padding: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            padding: 16px;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            max-width: 350px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification-success {
+            border-left: 4px solid var(--success);
+        }
+
+        .notification-error {
+            border-left: 4px solid var(--danger);
+        }
+
+        .notification-info {
+            border-left: 4px solid var(--primary);
+        }
+
+        .notification-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .notification-content i {
+            font-size: 1.2em;
+        }
+
+        .notification-success .notification-content i {
+            color: var(--success);
+        }
+
+        .notification-error .notification-content i {
+            color: var(--danger);
+        }
+
+        .notification-info .notification-content i {
+            color: var(--primary);
+        }
+
+        /* Auto-save Indicator */
+        .auto-save-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 999;
+            transform: translateY(100px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .auto-save-indicator.show {
+            transform: translateY(0);
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--gray);
+        }
+
+        .empty-cart, .no-products {
+            text-align: center;
+            padding: 40px;
+            color: var(--gray);
+        }
+
+        /* Orders Modal */
+        .orders-modal {
+            max-width: 800px;
+        }
+
+        .orders-list {
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .order-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .order-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .order-id {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .order-date {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .order-items {
+            margin-bottom: 10px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .order-total {
+            font-weight: 600;
+            border-top: 1px solid #ddd;
+            padding-top: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        /* Advanced Tracking */
+        .tracking-details {
+            margin-top: 20px;
+        }
+
+        .tracking-map {
+            height: 200px;
+            background: #e9ecef;
+            border-radius: 8px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-style: italic;
+        }
+
+        .tracking-updates {
+            margin-top: 15px;
+        }
+
+        .tracking-update {
+            display: flex;
+            gap: 15px;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .update-time {
+            font-weight: 600;
+            min-width: 80px;
+        }
+
+        .update-info {
+            flex: 1;
+        }
+
+        .update-location {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            background: var(--dark);
+            color: white;
+            padding: 15px 0;
+            margin-bottom: 30px;
+        }
+
+        .admin-panel-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .search-bar {
+                flex: 1;
+                max-width: 300px;
+            }
+
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+
+            .product-detail {
+                flex-direction: column;
+            }
+
+            .tracking-form, .confirmation-actions, .order-actions {
+                flex-direction: column;
+            }
+
+            .payment-options {
+                flex-direction: column;
+            }
+
+            .admin-panel-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .auto-save-indicator {
+                bottom: 10px;
+                right: 10px;
+                left: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <h1>🛍️ Nova Market</h1>
+                    <p class="tagline">Tecnología, ropa y hogar al mejor precio</p>
+                </div>
+                <div class="nav-actions">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Buscar productos..." id="searchInput">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="user-actions">
+                        <button class="icon-btn" id="ordersBtn" title="Mis Compras">
+                            <i class="fas fa-box"></i>
+                        </button>
+                        <button class="icon-btn" id="trackingBtn" title="Seguimiento">
+                            <i class="fas fa-truck"></i>
+                        </button>
+                        <button class="icon-btn" id="wishlistBtn" title="Favoritos">
+                            <i class="fas fa-heart"></i>
+                            <span class="badge" id="wishlistCount">0</span>
+                        </button>
+                        <button class="icon-btn" id="cartBtn" title="Carrito">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="badge" id="cartCount">0</span>
+                        </button>
+                        <button class="icon-btn" id="userBtn" title="Mi Cuenta">
+                            <i class="fas fa-user"></i>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+            
+            <!-- Categorías -->
+            <div class="categories">
+                <button class="category-btn active" data-category="all">Todos</button>
+                <button class="category-btn" data-category="tecnologia">📱 Tecnología</button>
+                <button class="category-btn" data-category="ropa">👕 Ropa</button>
+                <button class="category-btn" data-category="hogar">🏠 Hogar</button>
+                <button class="category-btn" data-category="ofertas">🔥 Ofertas</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Panel (solo visible para administradores) -->
+    <div id="adminPanel" class="admin-panel" style="display: none;">
+        <div class="container">
+            <div class="admin-panel-content">
+                <h3><i class="fas fa-crown"></i> Panel de Administración</h3>
+                <div class="admin-actions">
+                    <button class="btn btn-primary" onclick="novaMarket.showAddProductModal()">
+                        <i class="fas fa-plus"></i> Agregar Producto
+                    </button>
+                    <button class="btn btn-outline" onclick="novaMarket.toggleAdminMode()">
+                        <i class="fas fa-times"></i> Salir del Modo Admin
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Tecnología, Moda y Hogar</h2>
+                <p>Todo lo que necesitas con hasta 50% OFF</p>
+                <button class="btn btn-primary" onclick="novaMarket.showCategory('ofertas')">Ver Ofertas</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section class="quick-stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <i class="fas fa-mobile-alt"></i>
+                    <div class="stat-info">
+                        <h3>Tecnología</h3>
+                        <p>+200 productos</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-tshirt"></i>
+                    <div class="stat-info">
+                        <h3>Ropa</h3>
+                        <p>+150 productos</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-home"></i>
+                    <div class="stat-info">
+                        <h3>Hogar</h3>
+                        <p>+100 productos</p>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-shipping-fast"></i>
+                    <div class="stat-info">
+                        <h3>Envío Gratis</h3>
+                        <p>Compras +$50</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos Section -->
+    <main class="container">
+        <section class="products-section">
+            <div class="section-header">
+                <h2 class="section-title">✨ Productos Destacados</h2>
+                <div class="section-actions">
+                    <button class="btn btn-sm btn-outline" onclick="novaMarket.sortProducts('price-asc')">
+                        <i class="fas fa-sort-amount-down"></i> Precio
+                    </button>
+                    <button class="btn btn-sm btn-outline" onclick="novaMarket.toggleView()">
+                        <i class="fas fa-th"></i> Vista
+                    </button>
+                    <button class="btn btn-sm btn-primary" onclick="novaMarket.toggleAdminMode()" id="adminModeBtn">
+                        <i class="fas fa-crown"></i> Modo Admin
+                    </button>
+                </div>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i> Cargando productos...
+                </div>
+            </div>
+        </section>
+
+        <!-- Banner de Ofertas Especiales -->
+        <section class="special-offers">
+            <h2 class="section-title">🎊 Ofertas Especiales</h2>
+            <div class="offers-grid">
+                <div class="offer-banner" onclick="novaMarket.showCategory('tecnologia')">
+                    <div class="offer-content">
+                        <h3>iPhone 15 Pro</h3>
+                        <p>Hasta 20% OFF</p>
+                        <span class="offer-tag">Tecnología</span>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=300" alt="iPhone 15">
+                </div>
+                <div class="offer-banner" onclick="novaMarket.showCategory('ropa')">
+                    <div class="offer-content">
+                        <h3>Moda Verano</h3>
+                        <p>2da prenda 50% OFF</p>
+                        <span class="offer-tag">Ropa</span>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=300" alt="Moda">
+                </div>
+                <div class="offer-banner" onclick="novaMarket.showCategory('hogar')">
+                    <div class="offer-content">
+                        <h3>Hogar Confort</h3>
+                        <p>3x2 en decoración</p>
+                        <span class="offer-tag">Hogar</span>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300" alt="Hogar">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Auto-save Indicator -->
+    <div id="autoSaveIndicator" class="auto-save-indicator">
+        <i class="fas fa-save"></i>
+        <span>Guardando cambios...</span>
+    </div>
+
+    <!-- Modales -->
+    <div id="authModal" class="modal">
+        <div class="modal-content auth-modal">
+            <span class="close">&times;</span>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Iniciar Sesión</button>
+                <button class="auth-tab" data-tab="register">Registrarse</button>
+            </div>
+            
+            <div id="loginForm" class="auth-form active">
+                <h3>Bienvenido</h3>
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <input type="email" id="loginEmail" required placeholder="Tu email">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="loginPassword" required placeholder="Contraseña">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+                </form>
+                <div style="text-align: center; margin-top: 15px;">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="novaMarket.loginAsAdmin()">
+                        <i class="fas fa-crown"></i> Entrar como Administrador
+                    </button>
+                </div>
+            </div>
+            
+            <div id="registerForm" class="auth-form">
+                <h3>Crear Cuenta</h3>
+                <form id="registerFormElement">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" id="registerNombre" required placeholder="Nombre">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="registerApellido" required placeholder="Apellido">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="registerEmail" required placeholder="Email">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="registerPassword" required placeholder="Contraseña">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Registrarse</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content cart-modal">
+            <span class="close">&times;</span>
+            <h2>🛒 Tu Carrito</h2>
+            <div id="cartItems"></div>
+            <div class="cart-summary">
+                <div class="cart-total">
+                    <span>Subtotal:</span>
+                    <span id="cartSubtotal">$0.00</span>
+                </div>
+                <div class="cart-total">
+                    <span>Envío:</span>
+                    <span id="cartShipping">$0.00</span>
+                </div>
+                <div class="cart-total final">
+                    <strong>Total:</strong>
+                    <strong id="cartTotal">$0.00</strong>
+                </div>
+            </div>
+            <div class="cart-actions">
+                <button class="btn btn-primary btn-block" id="checkoutBtn">Pagar Ahora</button>
+                <button class="btn btn-outline btn-block" onclick="novaMarket.closeModal('cartModal')">Seguir Comprando</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content checkout-modal">
+            <span class="close">&times;</span>
+            <h2>🎯 Finalizar Compra</h2>
+            
+            <div class="checkout-form">
+                <h3>Información de Envío</h3>
+                <div class="form-group">
+                    <input type="text" id="checkoutName" placeholder="Nombre completo" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="checkoutPhone" placeholder="Teléfono" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="checkoutAddress" placeholder="Dirección completa" required></textarea>
+                </div>
+                
+                <h3>Método de Pago</h3>
+                <div class="payment-options">
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="card" checked>
+                        <i class="fas fa-credit-card"></i>
+                        Tarjeta
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="paypal">
+                        <i class="fab fa-paypal"></i>
+                        PayPal
+                    </label>
+                </div>
+                
+                <div class="order-summary">
+                    <h4>Resumen del Pedido</h4>
+                    <div id="checkoutSummary"></div>
+                </div>
+                
+                <button class="btn btn-success btn-block" onclick="novaMarket.completePurchase()">
+                    <i class="fas fa-check"></i> Confirmar Compra
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content product-modal">
+            <span class="close">&times;</span>
+            <div id="productModalContent"></div>
+        </div>
+    </div>
+
+    <div id="trackingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>📦 Seguir Pedido</h2>
+            <div class="tracking-form">
+                <input type="text" id="trackingNumber" placeholder="Número de guía">
+                <button class="btn btn-primary" onclick="novaMarket.trackOrder()">Buscar</button>
+            </div>
+            <div id="trackingResult"></div>
+        </div>
+    </div>
+
+    <div id="ordersModal" class="modal">
+        <div class="modal-content orders-modal">
+            <span class="close">&times;</span>
+            <h2>📦 Mis Compras</h2>
+            <div id="ordersList" class="orders-list">
+                <!-- Las órdenes se cargarán aquí -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Agregar/Editar Producto -->
+    <div id="productFormModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="productFormTitle">➕ Agregar Nuevo Producto</h2>
+            <div class="checkout-form">
+                <form id="productForm">
+                    <div class="form-group">
+                        <input type="text" id="productName" placeholder="Nombre del producto" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="number" id="productPrice" placeholder="Precio" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="productImage" placeholder="URL de la imagen" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="productCategory" required>
+                            <option value="">Seleccionar categoría</option>
+                            <option value="tecnologia">Tecnología</option>
+                            <option value="ropa">Ropa</option>
+                            <option value="hogar">Hogar</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="productDescription" placeholder="Descripción del producto" required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="number" id="productRating" placeholder="Rating (1-5)" min="1" max="5" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="number" id="productStock" placeholder="Stock" min="0" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; gap: 10px;">
+                            <input type="checkbox" id="productIsOffer">
+                            <span>¿Es una oferta?</span>
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success btn-block">
+                            <i class="fas fa-save"></i> Guardar Producto
+                        </button>
+                        <button type="button" class="btn btn-outline btn-block" onclick="novaMarket.closeModal('productFormModal')">
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Nova Market</h3>
+                    <p>Tu tienda de confianza para tecnología, ropa y artículos del hogar.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Categorías</h4>
+                    <a href="#" onclick="novaMarket.showCategory('tecnologia')">Tecnología</a>
+                    <a href="#" onclick="novaMarket.showCategory('ropa')">Ropa</a>
+                    <a href="#" onclick="novaMarket.showCategory('hogar')">Hogar</a>
+                    <a href="#" onclick="novaMarket.showCategory('ofertas')">Ofertas</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-envelope"></i> info@novamarket.com</p>
+                    <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Nova Market. Tecnología, Ropa y Hogar.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // js/app.js
+        const novaMarket = {
+            // Estado de la aplicación
+            state: {
+                products: [],
+                cart: [],
+                wishlist: [],
+                currentUser: null,
+                currentView: 'grid',
+                currentCategory: 'all',
+                orders: [],
+                trackingNumbers: {},
+                isAdmin: false,
+                editingProductId: null,
+                hasUnsavedChanges: false,
+                autoSaveTimeout: null
+            },
+
+            // Inicialización
+            init() {
+                this.loadProducts();
+                this.loadUserData();
+                this.setupEventListeners();
+                this.setupAutoSave();
+                this.updateUI();
+            },
+
+            // Configurar guardado automático
+            setupAutoSave() {
+                // Guardar antes de que se cierre la página
+                window.addEventListener('beforeunload', (e) => {
+                    if (this.state.hasUnsavedChanges) {
+                        this.forceSave();
+                        // Mostrar mensaje de confirmación (solo en algunos navegadores)
+                        e.preventDefault();
+                        e.returnValue = 'Tienes cambios sin guardar. ¿Estás seguro de que quieres salir?';
+                        return 'Tienes cambios sin guardar. ¿Estás seguro de que quieres salir?';
+                    }
+                });
+
+                // Guardar cuando la página se vuelve invisible (cambio de pestaña, minimizar)
+                document.addEventListener('visibilitychange', () => {
+                    if (document.hidden && this.state.hasUnsavedChanges) {
+                        this.forceSave();
+                    }
+                });
+
+                // Guardar periódicamente cada 30 segundos si hay cambios
+                setInterval(() => {
+                    if (this.state.hasUnsavedChanges) {
+                        this.autoSave();
+                    }
+                }, 30000);
+            },
+
+            // Marcar que hay cambios sin guardar
+            markUnsavedChanges() {
+                this.state.hasUnsavedChanges = true;
+                
+                // Limpiar timeout anterior
+                if (this.state.autoSaveTimeout) {
+                    clearTimeout(this.state.autoSaveTimeout);
+                }
+                
+                // Programar guardado automático en 2 segundos
+                this.state.autoSaveTimeout = setTimeout(() => {
+                    this.autoSave();
+                }, 2000);
+            },
+
+            // Guardado automático
+            autoSave() {
+                if (!this.state.hasUnsavedChanges) return;
+                
+                this.showAutoSaveIndicator();
+                this.saveUserData();
+                this.state.hasUnsavedChanges = false;
+                
+                setTimeout(() => {
+                    this.hideAutoSaveIndicator();
+                }, 1500);
+            },
+
+            // Forzar guardado inmediato
+            forceSave() {
+                if (this.state.hasUnsavedChanges) {
+                    this.saveUserData();
+                    this.state.hasUnsavedChanges = false;
+                }
+            },
+
+            // Mostrar indicador de guardado automático
+            showAutoSaveIndicator() {
+                const indicator = document.getElementById('autoSaveIndicator');
+                indicator.classList.add('show');
+            },
+
+            // Ocultar indicador de guardado automático
+            hideAutoSaveIndicator() {
+                const indicator = document.getElementById('autoSaveIndicator');
+                indicator.classList.remove('show');
+            },
+
+            // Cargar productos
+            loadProducts() {
+                // Productos con descripciones en español
+                this.state.products = [
+                    {
+                        id: 1,
+                        name: "iPhone 15 Pro",
+                        price: 999,
+                        image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=300",
+                        category: "tecnologia",
+                        description: "El último iPhone con todas las funciones avanzadas. Pantalla Super Retina XDR de 6.1 pulgadas, chip A17 Pro, sistema de cámara profesional y diseño en titanio. Perfecto para quienes buscan lo mejor en tecnología móvil.",
+                        rating: 4.8,
+                        stock: 25,
+                        isOffer: true
+                    },
+                    {
+                        id: 2,
+                        name: "Samsung Galaxy S24",
+                        price: 899,
+                        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300",
+                        category: "tecnologia",
+                        description: "Smartphone Android de última generación con pantalla Dynamic AMOLED 2X de 6.2 pulgadas, procesador Snapdragon 8 Gen 3 y cámara triple de 50MP. Batería de larga duración y carga rápida.",
+                        rating: 4.6,
+                        stock: 30,
+                        isOffer: false
+                    },
+                    {
+                        id: 3,
+                        name: "Camiseta Básica Algodón",
+                        price: 25,
+                        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300",
+                        category: "ropa",
+                        description: "Camiseta de algodón 100% de alta calidad. Corte clásico, cuello redondo y costuras reforzadas. Disponible en múltiples colores. Ideal para uso diario, cómoda y resistente.",
+                        rating: 4.3,
+                        stock: 100,
+                        isOffer: true
+                    }
+                ];
+                
+                this.renderProducts();
+            },
+
+            // Configurar event listeners
+            setupEventListeners() {
+                // Botones de categorías
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                        e.target.classList.add('active');
+                        this.showCategory(e.target.dataset.category);
+                    });
+                });
+
+                // Botones de usuario
+                document.getElementById('userBtn').addEventListener('click', () => this.showModal('authModal'));
+                document.getElementById('cartBtn').addEventListener('click', () => this.showModal('cartModal'));
+                document.getElementById('wishlistBtn').addEventListener('click', () => this.showWishlist());
+                document.getElementById('trackingBtn').addEventListener('click', () => this.showModal('trackingModal'));
+                document.getElementById('ordersBtn').addEventListener('click', () => this.showOrders());
+
+                // Búsqueda
+                document.getElementById('searchInput').addEventListener('input', (e) => this.searchProducts(e.target.value));
+
+                // Modales
+                document.querySelectorAll('.modal .close').forEach(closeBtn => {
+                    closeBtn.addEventListener('click', (e) => {
+                        const modal = e.target.closest('.modal');
+                        this.closeModal(modal.id);
+                    });
+                });
+
+                // Cerrar modal al hacer clic fuera
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.addEventListener('click', (e) => {
+                        if (e.target === modal) {
+                            this.closeModal(modal.id);
+                        }
+                    });
+                });
+
+                // Tabs de autenticación
+                document.querySelectorAll('.auth-tab').forEach(tab => {
+                    tab.addEventListener('click', (e) => {
+                        document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+                        document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+                        
+                        e.target.classList.add('active');
+                        document.getElementById(e.target.dataset.tab + 'Form').classList.add('active');
+                    });
+                });
+
+                // Formularios de autenticación
+                document.getElementById('loginFormElement').addEventListener('submit', (e) => this.handleLogin(e));
+                document.getElementById('registerFormElement').addEventListener('submit', (e) => this.handleRegister(e));
+
+                // Botón de pago
+                document.getElementById('checkoutBtn').addEventListener('click', () => this.showCheckout());
+
+                // Formulario de producto
+                document.getElementById('productForm').addEventListener('submit', (e) => this.handleProductForm(e));
+            },
+
+            // Manejar inicio de sesión
+            handleLogin(e) {
+                e.preventDefault();
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                // Simular autenticación
+                if (email && password) {
+                    this.state.currentUser = {
+                        email: email,
+                        name: email.split('@')[0]
+                    };
+                    
+                    this.markUnsavedChanges();
+                    this.saveUserData();
+                    this.closeModal('authModal');
+                    this.showNotification('¡Bienvenido de nuevo!', 'success');
+                } else {
+                    this.showNotification('Por favor, completa todos los campos', 'error');
+                }
+            },
+
+            // Iniciar sesión como administrador
+            loginAsAdmin() {
+                this.state.currentUser = {
+                    email: 'admin@novamarket.com',
+                    name: 'Administrador'
+                };
+                this.state.isAdmin = true;
+                
+                this.markUnsavedChanges();
+                this.saveUserData();
+                this.closeModal('authModal');
+                this.showNotification('¡Bienvenido, Administrador!', 'success');
+                this.toggleAdminPanel();
+            },
+
+            // Manejar registro
+            handleRegister(e) {
+                e.preventDefault();
+                const nombre = document.getElementById('registerNombre').value;
+                const apellido = document.getElementById('registerApellido').value;
+                const email = document.getElementById('registerEmail').value;
+                const password = document.getElementById('registerPassword').value;
+                
+                // Simular registro
+                if (nombre && apellido && email && password) {
+                    this.state.currentUser = {
+                        email: email,
+                        name: `${nombre} ${apellido}`
+                    };
+                    
+                    this.markUnsavedChanges();
+                    this.saveUserData();
+                    this.closeModal('authModal');
+                    this.showNotification('¡Cuenta creada con éxito!', 'success');
+                } else {
+                    this.showNotification('Por favor, completa todos los campos', 'error');
+                }
+            },
+
+            // Mostrar productos
+            renderProducts() {
+                const grid = document.getElementById('productsGrid');
+                const filteredProducts = this.getFilteredProducts();
+                
+                if (filteredProducts.length === 0) {
+                    grid.innerHTML = '<div class="no-products">No se encontraron productos</div>';
+                    return;
+                }
+                
+                grid.innerHTML = filteredProducts.map(product => `
+                    <div class="product-card" data-id="${product.id}">
+                        ${product.isOffer ? '<span class="product-badge">Oferta</span>' : ''}
+                        
+                        ${this.state.isAdmin ? `
+                            <div class="admin-controls">
+                                <button class="admin-btn edit-btn" onclick="novaMarket.editProduct(${product.id})" title="Editar producto">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="admin-btn delete-btn" onclick="novaMarket.deleteProduct(${product.id})" title="Eliminar producto">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        ` : ''}
+                        
+                        <div class="product-image">
+                            <img src="${product.image}" alt="${product.name}" onclick="novaMarket.showProductDetail(${product.id})">
+                            <button class="wishlist-btn" onclick="novaMarket.toggleWishlist(${product.id})">
+                                <i class="fas fa-heart ${this.state.wishlist.includes(product.id) ? 'active' : ''}"></i>
+                            </button>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">${product.name}</h3>
+                            <p class="product-category">${this.getCategoryName(product.category)}</p>
+                            <div class="product-rating">
+                                ${this.renderRating(product.rating)}
+                                <span>(${product.rating})</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="price">$${product.price}</span>
+                                ${product.isOffer ? '<span class="old-price">$${(product.price * 1.2).toFixed(2)}</span>' : ''}
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary" onclick="novaMarket.addToCart(${product.id})">
+                                    <i class="fas fa-shopping-cart"></i> Agregar
+                                </button>
+                                <button class="btn btn-outline" onclick="novaMarket.showProductDetail(${product.id})">
+                                    <i class="fas fa-eye"></i> Ver
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            },
+
+            // Renderizar estrellas de calificación
+            renderRating(rating) {
+                let stars = '';
+                for (let i = 1; i <= 5; i++) {
+                    if (i <= Math.floor(rating)) {
+                        stars += '<i class="fas fa-star"></i>';
+                    } else if (i === Math.ceil(rating) && rating % 1 !== 0) {
+                        stars += '<i class="fas fa-star-half-alt"></i>';
+                    } else {
+                        stars += '<i class="far fa-star"></i>';
+                    }
+                }
+                return stars;
+            },
+
+            // Obtener productos filtrados
+            getFilteredProducts() {
+                let filtered = [...this.state.products];
+                
+                // Filtrar por categoría
+                if (this.state.currentCategory !== 'all') {
+                    if (this.state.currentCategory === 'ofertas') {
+                        filtered = filtered.filter(p => p.isOffer);
+                    } else {
+                        filtered = filtered.filter(p => p.category === this.state.currentCategory);
+                    }
+                }
+                
+                return filtered;
+            },
+
+            // Obtener nombre de categoría
+            getCategoryName(category) {
+                const categories = {
+                    'tecnologia': 'Tecnología',
+                    'ropa': 'Ropa',
+                    'hogar': 'Hogar'
+                };
+                return categories[category] || category;
+            },
+
+            // Mostrar categoría
+            showCategory(category) {
+                this.state.currentCategory = category;
+                this.renderProducts();
+            },
+
+            // Buscar productos
+            searchProducts(query) {
+                if (query.length < 2) {
+                    this.renderProducts();
+                    return;
+                }
+                
+                const filtered = this.state.products.filter(product => 
+                    product.name.toLowerCase().includes(query.toLowerCase()) ||
+                    product.description.toLowerCase().includes(query.toLowerCase())
+                );
+                
+                const grid = document.getElementById('productsGrid');
+                if (filtered.length === 0) {
+                    grid.innerHTML = '<div class="no-products">No se encontraron productos</div>';
+                    return;
+                }
+                
+                grid.innerHTML = filtered.map(product => `
+                    <div class="product-card" data-id="${product.id}">
+                        ${product.isOffer ? '<span class="product-badge">Oferta</span>' : ''}
+                        
+                        ${this.state.isAdmin ? `
+                            <div class="admin-controls">
+                                <button class="admin-btn edit-btn" onclick="novaMarket.editProduct(${product.id})" title="Editar producto">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="admin-btn delete-btn" onclick="novaMarket.deleteProduct(${product.id})" title="Eliminar producto">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        ` : ''}
+                        
+                        <div class="product-image">
+                            <img src="${product.image}" alt="${product.name}" onclick="novaMarket.showProductDetail(${product.id})">
+                            <button class="wishlist-btn" onclick="novaMarket.toggleWishlist(${product.id})">
+                                <i class="fas fa-heart ${this.state.wishlist.includes(product.id) ? 'active' : ''}"></i>
+                            </button>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">${product.name}</h3>
+                            <p class="product-category">${this.getCategoryName(product.category)}</p>
+                            <div class="product-rating">
+                                ${this.renderRating(product.rating)}
+                                <span>(${product.rating})</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="price">$${product.price}</span>
+                                ${product.isOffer ? '<span class="old-price">$${(product.price * 1.2).toFixed(2)}</span>' : ''}
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary" onclick="novaMarket.addToCart(${product.id})">
+                                    <i class="fas fa-shopping-cart"></i> Agregar
+                                </button>
+                                <button class="btn btn-outline" onclick="novaMarket.showProductDetail(${product.id})">
+                                    <i class="fas fa-eye"></i> Ver
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            },
+
+            // Agregar al carrito
+            addToCart(productId) {
+                const product = this.state.products.find(p => p.id === productId);
+                if (!product) return;
+                
+                const existingItem = this.state.cart.find(item => item.id === productId);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    this.state.cart.push({
+                        ...product,
+                        quantity: 1
+                    });
+                }
+                
+                this.markUnsavedChanges();
+                this.updateUI();
+                this.showNotification(`${product.name} agregado al carrito`, 'success');
+            },
+
+            // Eliminar del carrito
+            removeFromCart(productId) {
+                this.state.cart = this.state.cart.filter(item => item.id !== productId);
+                this.markUnsavedChanges();
+                this.updateUI();
+                this.showNotification('Producto eliminado del carrito', 'info');
+            },
+
+            // Actualizar cantidad en carrito
+            updateCartQuantity(productId, quantity) {
+                if (quantity < 1) {
+                    this.removeFromCart(productId);
+                    return;
+                }
+                
+                const item = this.state.cart.find(item => item.id === productId);
+                if (item) {
+                    item.quantity = quantity;
+                    this.markUnsavedChanges();
+                    this.updateUI();
+                }
+            },
+
+            // Alternar lista de deseos
+            toggleWishlist(productId) {
+                const index = this.state.wishlist.indexOf(productId);
+                
+                if (index > -1) {
+                    this.state.wishlist.splice(index, 1);
+                    this.showNotification('Producto eliminado de favoritos', 'info');
+                } else {
+                    this.state.wishlist.push(productId);
+                    this.showNotification('Producto agregado a favoritos', 'success');
+                }
+                
+                this.markUnsavedChanges();
+                this.updateUI();
+            },
+
+            // Mostrar lista de deseos
+            showWishlist() {
+                if (this.state.wishlist.length === 0) {
+                    this.showNotification('Tu lista de favoritos está vacía', 'info');
+                    return;
+                }
+                
+                const wishlistProducts = this.state.products.filter(p => this.state.wishlist.includes(p.id));
+                const grid = document.getElementById('productsGrid');
+                
+                grid.innerHTML = wishlistProducts.map(product => `
+                    <div class="product-card" data-id="${product.id}">
+                        ${product.isOffer ? '<span class="product-badge">Oferta</span>' : ''}
+                        
+                        ${this.state.isAdmin ? `
+                            <div class="admin-controls">
+                                <button class="admin-btn edit-btn" onclick="novaMarket.editProduct(${product.id})" title="Editar producto">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="admin-btn delete-btn" onclick="novaMarket.deleteProduct(${product.id})" title="Eliminar producto">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        ` : ''}
+                        
+                        <div class="product-image">
+                            <img src="${product.image}" alt="${product.name}" onclick="novaMarket.showProductDetail(${product.id})">
+                            <button class="wishlist-btn active" onclick="novaMarket.toggleWishlist(${product.id})">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">${product.name}</h3>
+                            <p class="product-category">${this.getCategoryName(product.category)}</p>
+                            <div class="product-rating">
+                                ${this.renderRating(product.rating)}
+                                <span>(${product.rating})</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="price">$${product.price}</span>
+                                ${product.isOffer ? '<span class="old-price">$${(product.price * 1.2).toFixed(2)}</span>' : ''}
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary" onclick="novaMarket.addToCart(${product.id})">
+                                    <i class="fas fa-shopping-cart"></i> Agregar
+                                </button>
+                                <button class="btn btn-outline" onclick="novaMarket.showProductDetail(${product.id})">
+                                    <i class="fas fa-eye"></i> Ver
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                this.showNotification('Mostrando tus productos favoritos', 'info');
+            },
+
+            // Mostrar detalle del producto
+            showProductDetail(productId) {
+                const product = this.state.products.find(p => p.id === productId);
+                if (!product) return;
+                
+                const modalContent = document.getElementById('productModalContent');
+                modalContent.innerHTML = `
+                    <div class="product-detail">
+                        <div class="product-detail-image">
+                            <img src="${product.image}" alt="${product.name}">
+                        </div>
+                        <div class="product-detail-info">
+                            <h2>${product.name}</h2>
+                            <p class="product-category">${this.getCategoryName(product.category)}</p>
+                            <div class="product-rating">
+                                ${this.renderRating(product.rating)}
+                                <span>(${product.rating}) • ${product.stock} en stock</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="price">$${product.price}</span>
+                                ${product.isOffer ? '<span class="old-price">$${(product.price * 1.2).toFixed(2)}</span>' : ''}
+                            </div>
+                            <p class="product-description">${product.description}</p>
+                            <div class="product-actions">
+                                <div class="quantity-selector">
+                                    <button onclick="novaMarket.decreaseQuantity(${product.id})">-</button>
+                                    <span id="quantity-${product.id}">1</span>
+                                    <button onclick="novaMarket.increaseQuantity(${product.id})">+</button>
+                                </div>
+                                <button class="btn btn-primary" onclick="novaMarket.addToCartWithQuantity(${product.id})">
+                                    <i class="fas fa-shopping-cart"></i> Agregar al Carrito
+                                </button>
+                                <button class="btn btn-outline" onclick="novaMarket.toggleWishlist(${product.id})">
+                                    <i class="fas fa-heart ${this.state.wishlist.includes(product.id) ? 'active' : ''}"></i> Favoritos
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                this.showModal('productModal');
+            },
+
+            // Funciones auxiliares para cantidad
+            decreaseQuantity(productId) {
+                const quantityElement = document.getElementById(`quantity-${productId}`);
+                let quantity = parseInt(quantityElement.textContent);
+                if (quantity > 1) {
+                    quantityElement.textContent = quantity - 1;
+                }
+            },
+
+            increaseQuantity(productId) {
+                const quantityElement = document.getElementById(`quantity-${productId}`);
+                let quantity = parseInt(quantityElement.textContent);
+                const product = this.state.products.find(p => p.id === productId);
+                
+                if (quantity < product.stock) {
+                    quantityElement.textContent = quantity + 1;
+                } else {
+                    this.showNotification('No hay suficiente stock', 'error');
+                }
+            },
+
+            addToCartWithQuantity(productId) {
+                const quantity = parseInt(document.getElementById(`quantity-${productId}`).textContent);
+                const product = this.state.products.find(p => p.id === productId);
+                
+                if (quantity > product.stock) {
+                    this.showNotification('No hay suficiente stock', 'error');
+                    return;
+                }
+                
+                const existingItem = this.state.cart.find(item => item.id === productId);
+                
+                if (existingItem) {
+                    if (existingItem.quantity + quantity > product.stock) {
+                        this.showNotification('No hay suficiente stock', 'error');
+                        return;
+                    }
+                    existingItem.quantity += quantity;
+                } else {
+                    this.state.cart.push({
+                        ...product,
+                        quantity: quantity
+                    });
+                }
+                
+                this.markUnsavedChanges();
+                this.updateUI();
+                this.closeModal('productModal');
+                this.showNotification(`${quantity} ${product.name} agregado(s) al carrito`, 'success');
+            },
+
+            // Mostrar carrito
+            showCart() {
+                const cartItems = document.getElementById('cartItems');
+                const subtotalElement = document.getElementById('cartSubtotal');
+                const shippingElement = document.getElementById('cartShipping');
+                const totalElement = document.getElementById('cartTotal');
+                
+                if (this.state.cart.length === 0) {
+                    cartItems.innerHTML = '<div class="empty-cart">Tu carrito está vacío</div>';
+                    subtotalElement.textContent = '$0.00';
+                    shippingElement.textContent = '$0.00';
+                    totalElement.textContent = '$0.00';
+                    return;
+                }
+                
+                const subtotal = this.state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                const shipping = subtotal > 50 ? 0 : 5.99;
+                const total = subtotal + shipping;
+                
+                cartItems.innerHTML = this.state.cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p class="cart-item-category">${this.getCategoryName(item.category)}</p>
+                            <div class="cart-item-price">$${item.price}</div>
+                        </div>
+                        <div class="cart-item-controls">
+                            <div class="quantity-controls">
+                                <button onclick="novaMarket.updateCartQuantity(${item.id}, ${item.quantity - 1})">-</button>
+                                <span>${item.quantity}</span>
+                                <button onclick="novaMarket.updateCartQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                            </div>
+                            <button class="remove-btn" onclick="novaMarket.removeFromCart(${item.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+                
+                subtotalElement.textContent = `$${subtotal.toFixed(2)}`;
+                shippingElement.textContent = shipping === 0 ? 'Gratis' : `$${shipping.toFixed(2)}`;
+                totalElement.textContent = `$${total.toFixed(2)}`;
+            },
+
+            // Mostrar checkout
+            showCheckout() {
+                if (this.state.cart.length === 0) {
+                    this.showNotification('Tu carrito está vacío', 'error');
+                    return;
+                }
+                
+                if (!this.state.currentUser) {
+                    this.showNotification('Por favor, inicia sesión para continuar', 'error');
+                    this.showModal('authModal');
+                    return;
+                }
+                
+                const checkoutSummary = document.getElementById('checkoutSummary');
+                const subtotal = this.state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                const shipping = subtotal > 50 ? 0 : 5.99;
+                const total = subtotal + shipping;
+                
+                checkoutSummary.innerHTML = `
+                    <div class="checkout-items">
+                        ${this.state.cart.map(item => `
+                            <div class="checkout-item">
+                                <span>${item.name} x${item.quantity}</span>
+                                <span>$${(item.price * item.quantity).toFixed(2)}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="checkout-totals">
+                        <div class="checkout-total">
+                            <span>Subtotal:</span>
+                            <span>$${subtotal.toFixed(2)}</span>
+                        </div>
+                        <div class="checkout-total">
+                            <span>Envío:</span>
+                            <span>${shipping === 0 ? 'Gratis' : `$${shipping.toFixed(2)}`}</span>
+                        </div>
+                        <div class="checkout-total final">
+                            <strong>Total:</strong>
+                            <strong>$${total.toFixed(2)}</strong>
+                        </div>
+                    </div>
+                `;
+                
+                this.closeModal('cartModal');
+                this.showModal('checkoutModal');
+            },
+
+            // Completar compra
+            completePurchase() {
+                const name = document.getElementById('checkoutName').value;
+                const phone = document.getElementById('checkoutPhone').value;
+                const address = document.getElementById('checkoutAddress').value;
+                
+                if (!name || !phone || !address) {
+                    this.showNotification('Por favor, completa todos los campos', 'error');
+                    return;
+                }
+                
+                // Generar número de guía
+                const trackingNumber = 'NM' + Date.now().toString().slice(-8);
+                
+                // Crear orden
+                const order = {
+                    id: Date.now(),
+                    date: new Date().toLocaleDateString(),
+                    items: [...this.state.cart],
+                    total: this.state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+                    shipping: this.state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0) > 50 ? 0 : 5.99,
+                    customer: {
+                        name: name,
+                        phone: phone,
+                        address: address
+                    },
+                    status: 'processing',
+                    trackingNumber: trackingNumber,
+                    trackingUpdates: this.generateTrackingUpdates()
+                };
+                
+                // Guardar orden
+                this.state.orders.push(order);
+                this.state.trackingNumbers[trackingNumber] = order;
+                
+                // Limpiar carrito
+                this.state.cart = [];
+                
+                this.markUnsavedChanges();
+                this.saveUserData();
+                
+                // Cerrar modales
+                this.closeModal('checkoutModal');
+                
+                // Mostrar confirmación
+                this.showOrderConfirmation(order);
+            },
+
+            // Generar actualizaciones de seguimiento
+            generateTrackingUpdates() {
+                const now = new Date();
+                return [
+                    {
+                        time: new Date(now.getTime() - 2 * 60 * 60 * 1000).toLocaleTimeString('es-ES', {hour: '2-digit', minute: '2-digit'}),
+                        date: new Date(now.getTime() - 2 * 60 * 60 * 1000).toLocaleDateString('es-ES'),
+                        status: 'Orden confirmada',
+                        location: 'Centro de distribución Nova',
+                        description: 'Tu pedido ha sido confirmado y está siendo preparado para el envío.'
+                    },
+                    {
+                        time: new Date(now.getTime() - 60 * 60 * 1000).toLocaleTimeString('es-ES', {hour: '2-digit', minute: '2-digit'}),
+                        date: new Date(now.getTime() - 60 * 60 * 1000).toLocaleDateString('es-ES'),
+                        status: 'Empaquetado completado',
+                        location: 'Centro de distribución Nova',
+                        description: 'Todos los productos han sido empaquetados y están listos para el envío.'
+                    },
+                    {
+                        time: new Date(now.getTime() - 30 * 60 * 1000).toLocaleTimeString('es-ES', {hour: '2-digit', minute: '2-digit'}),
+                        date: new Date(now.getTime() - 30 * 60 * 1000).toLocaleDateString('es-ES'),
+                        status: 'Recogido por transportista',
+                        location: 'Centro de distribución Nova',
+                        description: 'El transportista ha recogido tu paquete y está en camino al centro de clasificación.'
+                    }
+                ];
+            },
+
+            // Mostrar confirmación de orden
+            showOrderConfirmation(order) {
+                const modal = document.createElement('div');
+                modal.className = 'modal';
+                modal.id = 'confirmationModal';
+                modal.innerHTML = `
+                    <div class="modal-content confirmation-modal">
+                        <div class="confirmation-header">
+                            <i class="fas fa-check-circle"></i>
+                            <h2>¡Compra Exitosa!</h2>
+                        </div>
+                        <div class="confirmation-body">
+                            <p>Tu pedido ha sido procesado correctamente.</p>
+                            <div class="order-details">
+                                <div class="order-detail">
+                                    <strong>Número de orden:</strong>
+                                    <span>#${order.id}</span>
+                                </div>
+                                <div class="order-detail">
+                                    <strong>Fecha:</strong>
+                                    <span>${order.date}</span>
+                                </div>
+                                <div class="order-detail">
+                                    <strong>Total:</strong>
+                                    <span>$${(order.total + order.shipping).toFixed(2)}</span>
+                                </div>
+                            </div>
+                            <div class="tracking-info">
+                                <h3>Número de Guía:</h3>
+                                <div class="tracking-number">${order.trackingNumber}</div>
+                                <p>Guarda este número para hacer seguimiento de tu pedido</p>
+                            </div>
+                        </div>
+                        <div class="confirmation-actions">
+                            <button class="btn btn-primary" onclick="novaMarket.sendTrackingMessage('${order.trackingNumber}')">
+                                <i class="fas fa-envelope"></i> Enviar por Mensaje
+                            </button>
+                            <button class="btn btn-outline" onclick="novaMarket.trackOrder('${order.trackingNumber}'); novaMarket.closeModal('confirmationModal')">
+                                <i class="fas fa-truck"></i> Seguir Pedido
+                            </button>
+                            <button class="btn btn-outline" onclick="novaMarket.closeModal('confirmationModal')">
+                                Continuar Comprando
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                this.showModal('confirmationModal');
+            },
+
+            // Enviar número de guía por mensaje
+            sendTrackingMessage(trackingNumber) {
+                // Simular envío de mensaje
+                const message = `Tu número de guía de Nova Market es: ${trackingNumber}. Puedes hacer seguimiento en nuestra página.`;
+                
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Número de Guía - Nova Market',
+                        text: message
+                    }).then(() => {
+                        this.showNotification('Mensaje compartido', 'success');
+                    }).catch(() => {
+                        this.fallbackShare(message);
+                    });
+                } else {
+                    this.fallbackShare(message);
+                }
+            },
+
+            // Método alternativo para compartir
+            fallbackShare(message) {
+                // Copiar al portapapeles
+                navigator.clipboard.writeText(message).then(() => {
+                    this.showNotification('Número de guía copiado al portapapeles', 'success');
+                }).catch(() => {
+                    // Fallback final - mostrar alerta
+                    alert(`Tu número de guía es: ${message}`);
+                });
+            },
+
+            // Seguimiento de pedido
+            trackOrder(trackingNumber = null) {
+                const trackingInput = document.getElementById('trackingNumber');
+                const trackingResult = document.getElementById('trackingResult');
+                
+                if (trackingNumber) {
+                    trackingInput.value = trackingNumber;
+                } else {
+                    trackingNumber = trackingInput.value.trim();
+                }
+                
+                if (!trackingNumber) {
+                    trackingResult.innerHTML = '<div class="tracking-error">Por favor, ingresa un número de guía</div>';
+                    return;
+                }
+                
+                const order = this.state.trackingNumbers[trackingNumber];
+                
+                if (!order) {
+                    trackingResult.innerHTML = `
+                        <div class="tracking-error">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <p>No se encontró ningún pedido con ese número de guía</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Simular estados de envío
+                const statuses = [
+                    { status: 'processing', label: 'Procesando', description: 'Tu pedido está siendo preparado' },
+                    { status: 'shipped', label: 'Enviado', description: 'Tu pedido ha sido enviado' },
+                    { status: 'out-for-delivery', label: 'En reparto', description: 'Tu pedido está en camino' },
+                    { status: 'delivered', label: 'Entregado', description: 'Tu pedido ha sido entregado' }
+                ];
+                
+                // Determinar estado actual basado en la fecha de la orden
+                const orderDate = new Date(order.id);
+                const daysPassed = Math.floor((Date.now() - orderDate) / (1000 * 60 * 60 * 24));
+                let currentStatusIndex = Math.min(daysPassed, 3);
+                
+                // Generar actualizaciones de seguimiento si no existen
+                if (!order.trackingUpdates) {
+                    order.trackingUpdates = this.generateTrackingUpdates();
+                }
+                
+                trackingResult.innerHTML = `
+                    <div class="tracking-success">
+                        <div class="order-info">
+                            <h3>Pedido #${order.id}</h3>
+                            <p>Realizado el ${order.date}</p>
+                            <p><strong>Estado actual:</strong> ${statuses[currentStatusIndex].label}</p>
+                        </div>
+                        
+                        <div class="tracking-status">
+                            <h4>Progreso del Envío:</h4>
+                            <div class="status-timeline">
+                                ${statuses.map((status, index) => `
+                                    <div class="status-step ${index <= currentStatusIndex ? 'active' : ''}">
+                                        <div class="status-dot"></div>
+                                        <div class="status-info">
+                                            <strong>${status.label}</strong>
+                                            <p>${status.description}</p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="tracking-details">
+                            <h4>Actualizaciones Recientes:</h4>
+                            <div class="tracking-updates">
+                                ${order.trackingUpdates.map(update => `
+                                    <div class="tracking-update">
+                                        <div class="update-time">
+                                            ${update.time}<br>
+                                            <small>${update.date}</small>
+                                        </div>
+                                        <div class="update-info">
+                                            <strong>${update.status}</strong>
+                                            <p>${update.description}</p>
+                                            <div class="update-location">${update.location}</div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="tracking-map">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <span>Ruta de entrega en tiempo real</span>
+                        </div>
+                        
+                        <div class="tracking-actions">
+                            <button class="btn btn-primary" onclick="novaMarket.sendTrackingMessage('${trackingNumber}')">
+                                <i class="fas fa-envelope"></i> Enviar por Mensaje
+                            </button>
+                        </div>
+                    </div>
+                `;
+            },
+
+            // Mostrar órdenes del usuario
+            showOrders() {
+                if (!this.state.currentUser) {
+                    this.showNotification('Por favor, inicia sesión para ver tus compras', 'error');
+                    this.showModal('authModal');
+                    return;
+                }
+                
+                if (this.state.orders.length === 0) {
+                    document.getElementById('ordersList').innerHTML = '<div class="empty-cart">Aún no has realizado ninguna compra</div>';
+                } else {
+                    document.getElementById('ordersList').innerHTML = this.state.orders.map(order => `
+                        <div class="order-card">
+                            <div class="order-header">
+                                <span class="order-id">Orden #${order.id}</span>
+                                <span class="order-date">${order.date}</span>
+                            </div>
+                            <div class="order-items">
+                                ${order.items.map(item => `
+                                    <div class="order-item">
+                                        <span>${item.name} x${item.quantity}</span>
+                                        <span>$${(item.price * item.quantity).toFixed(2)}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="order-total">
+                                <span>Total:</span>
+                                <span>$${(order.total + order.shipping).toFixed(2)}</span>
+                            </div>
+                            <div class="order-actions">
+                                <button class="btn btn-sm btn-outline" onclick="novaMarket.trackOrder('${order.trackingNumber}'); novaMarket.closeModal('ordersModal')">
+                                    <i class="fas fa-truck"></i> Seguir Pedido
+                                </button>
+                                <button class="btn btn-sm btn-primary" onclick="novaMarket.sendTrackingMessage('${order.trackingNumber}')">
+                                    <i class="fas fa-envelope"></i> Compartir Guía
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+                
+                this.showModal('ordersModal');
+            },
+
+            // Funciones de Administración
+            toggleAdminMode() {
+                if (!this.state.currentUser) {
+                    this.showNotification('Por favor, inicia sesión primero', 'error');
+                    this.showModal('authModal');
+                    return;
+                }
+                
+                this.state.isAdmin = !this.state.isAdmin;
+                this.markUnsavedChanges();
+                this.saveUserData();
+                this.toggleAdminPanel();
+                this.renderProducts();
+                
+                if (this.state.isAdmin) {
+                    this.showNotification('Modo administrador activado', 'success');
+                } else {
+                    this.showNotification('Modo administrador desactivado', 'info');
+                }
+            },
+
+            toggleAdminPanel() {
+                const adminPanel = document.getElementById('adminPanel');
+                const adminModeBtn = document.getElementById('adminModeBtn');
+                
+                if (this.state.isAdmin) {
+                    adminPanel.style.display = 'block';
+                    adminModeBtn.innerHTML = '<i class="fas fa-times"></i> Salir del Modo Admin';
+                    adminModeBtn.className = 'btn btn-sm btn-danger';
+                } else {
+                    adminPanel.style.display = 'none';
+                    adminModeBtn.innerHTML = '<i class="fas fa-crown"></i> Modo Admin';
+                    adminModeBtn.className = 'btn btn-sm btn-primary';
+                }
+            },
+
+            showAddProductModal() {
+                this.state.editingProductId = null;
+                document.getElementById('productFormTitle').textContent = '➕ Agregar Nuevo Producto';
+                document.getElementById('productForm').reset();
+                this.showModal('productFormModal');
+            },
+
+            editProduct(productId) {
+                const product = this.state.products.find(p => p.id === productId);
+                if (!product) return;
+                
+                this.state.editingProductId = productId;
+                document.getElementById('productFormTitle').textContent = '✏️ Editar Producto';
+                
+                // Llenar el formulario con los datos del producto
+                document.getElementById('productName').value = product.name;
+                document.getElementById('productPrice').value = product.price;
+                document.getElementById('productImage').value = product.image;
+                document.getElementById('productCategory').value = product.category;
+                document.getElementById('productDescription').value = product.description;
+                document.getElementById('productRating').value = product.rating;
+                document.getElementById('productStock').value = product.stock;
+                document.getElementById('productIsOffer').checked = product.isOffer;
+                
+                this.showModal('productFormModal');
+            },
+
+            deleteProduct(productId) {
+                if (!confirm('¿Estás seguro de que quieres eliminar este producto? Esta acción no se puede deshacer.')) {
+                    return;
+                }
+                
+                this.state.products = this.state.products.filter(p => p.id !== productId);
+                this.markUnsavedChanges();
+                this.saveUserData();
+                this.renderProducts();
+                this.showNotification('Producto eliminado correctamente', 'success');
+            },
+
+            handleProductForm(e) {
+                e.preventDefault();
+                
+                const productData = {
+                    name: document.getElementById('productName').value,
+                    price: parseFloat(document.getElementById('productPrice').value),
+                    image: document.getElementById('productImage').value,
+                    category: document.getElementById('productCategory').value,
+                    description: document.getElementById('productDescription').value,
+                    rating: parseFloat(document.getElementById('productRating').value),
+                    stock: parseInt(document.getElementById('productStock').value),
+                    isOffer: document.getElementById('productIsOffer').checked
+                };
+                
+                if (this.state.editingProductId) {
+                    // Editar producto existente
+                    const productIndex = this.state.products.findIndex(p => p.id === this.state.editingProductId);
+                    if (productIndex !== -1) {
+                        this.state.products[productIndex] = {
+                            ...this.state.products[productIndex],
+                            ...productData
+                        };
+                        this.showNotification('Producto actualizado correctamente', 'success');
+                    }
+                } else {
+                    // Agregar nuevo producto
+                    const newProduct = {
+                        id: Date.now(), // ID único basado en timestamp
+                        ...productData
+                    };
+                    this.state.products.push(newProduct);
+                    this.showNotification('Producto agregado correctamente', 'success');
+                }
+                
+                this.markUnsavedChanges();
+                this.saveUserData();
+                this.renderProducts();
+                this.closeModal('productFormModal');
+            },
+
+            // Mostrar modal
+            showModal(modalId) {
+                document.getElementById(modalId).style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+                
+                // Actualizar contenido si es necesario
+                if (modalId === 'cartModal') {
+                    this.showCart();
+                }
+            },
+
+            // Cerrar modal
+            closeModal(modalId) {
+                document.getElementById(modalId).style.display = 'none';
+                document.body.style.overflow = 'auto';
+            },
+
+            // Actualizar UI
+            updateUI() {
+                // Actualizar contadores
+                document.getElementById('cartCount').textContent = this.state.cart.reduce((sum, item) => sum + item.quantity, 0);
+                document.getElementById('wishlistCount').textContent = this.state.wishlist.length;
+                
+                // Actualizar estado de usuario
+                const userBtn = document.getElementById('userBtn');
+                if (this.state.currentUser) {
+                    userBtn.innerHTML = '<i class="fas fa-user-check"></i>';
+                    userBtn.title = this.state.currentUser.name;
+                } else {
+                    userBtn.innerHTML = '<i class="fas fa-user"></i>';
+                    userBtn.title = 'Mi Cuenta';
+                }
+            },
+
+            // Mostrar notificación
+            showNotification(message, type = 'info') {
+                // Eliminar notificación existente
+                const existingNotification = document.querySelector('.notification');
+                if (existingNotification) {
+                    existingNotification.remove();
+                }
+                
+                const notification = document.createElement('div');
+                notification.className = `notification notification-${type}`;
+                notification.innerHTML = `
+                    <div class="notification-content">
+                        <i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'exclamation' : 'info'}-circle"></i>
+                        <span>${message}</span>
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Mostrar
+                setTimeout(() => notification.classList.add('show'), 100);
+                
+                // Ocultar después de 3 segundos
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => notification.remove(), 300);
+                }, 3000);
+            },
+
+            // Guardar datos de usuario
+            saveUserData() {
+                const userData = {
+                    currentUser: this.state.currentUser,
+                    cart: this.state.cart,
+                    wishlist: this.state.wishlist,
+                    orders: this.state.orders,
+                    trackingNumbers: this.state.trackingNumbers,
+                    products: this.state.products,
+                    isAdmin: this.state.isAdmin
+                };
+                localStorage.setItem('novaMarketData', JSON.stringify(userData));
+            },
+
+            // Cargar datos de usuario
+            loadUserData() {
+                const savedData = localStorage.getItem('novaMarketData');
+                if (savedData) {
+                    const data = JSON.parse(savedData);
+                    this.state.currentUser = data.currentUser || null;
+                    this.state.cart = data.cart || [];
+                    this.state.wishlist = data.wishlist || [];
+                    this.state.orders = data.orders || [];
+                    this.state.trackingNumbers = data.trackingNumbers || {};
+                    this.state.products = data.products || this.state.products;
+                    this.state.isAdmin = data.isAdmin || false;
+                    
+                    if (this.state.isAdmin) {
+                        this.toggleAdminPanel();
+                    }
+                }
+            },
+
+            // Ordenar productos
+            sortProducts(criteria) {
+                switch (criteria) {
+                    case 'price-asc':
+                        this.state.products.sort((a, b) => a.price - b.price);
+                        break;
+                    case 'price-desc':
+                        this.state.products.sort((a, b) => b.price - a.price);
+                        break;
+                    case 'rating':
+                        this.state.products.sort((a, b) => b.rating - a.rating);
+                        break;
+                }
+                this.renderProducts();
+            },
+
+            // Alternar vista
+            toggleView() {
+                this.state.currentView = this.state.currentView === 'grid' ? 'list' : 'grid';
+                const grid = document.getElementById('productsGrid');
+                grid.className = `products-${this.state.currentView}`;
+                
+                // Actualizar icono del botón
+                const viewBtn = document.querySelector('.section-actions .btn:last-child');
+                viewBtn.innerHTML = this.state.currentView === 'grid' ? 
+                    '<i class="fas fa-list"></i> Vista' : 
+                    '<i class="fas fa-th"></i> Vista';
+                    
+                this.renderProducts();
+            }
+        };
+
+        // Inicializar la aplicación cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', () => {
+            novaMarket.init();
+        });
+    </script>
+</body>
+</html>
